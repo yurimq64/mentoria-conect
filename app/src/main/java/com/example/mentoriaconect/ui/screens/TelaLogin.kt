@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.dp
 
 
 @Composable
-fun TelaLogin() {
+fun TelaLogin(onLoginSuccess: () -> Unit) {
     var email by remember { mutableStateOf("") }
     var senha by remember { mutableStateOf("") }
 
@@ -40,7 +40,9 @@ fun TelaLogin() {
         )
         Spacer(modifier = Modifier.height(32.dp))
 
-        Button(onClick = { /* Apenas visual */ }, modifier = Modifier.fillMaxWidth()) {
+        Button(onClick = { onLoginSuccess() },
+            modifier = Modifier.fillMaxWidth()
+        ) {
             Text("Entrar")
         }
         TextButton(onClick = { /* Apenas visual */ }) {
@@ -52,5 +54,5 @@ fun TelaLogin() {
 @Preview(showBackground = true)
 @Composable
 fun PreviewTelaLogin() {
-    TelaLogin()
+    TelaLogin({})
 }

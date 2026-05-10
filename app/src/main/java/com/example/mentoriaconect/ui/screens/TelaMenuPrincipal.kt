@@ -16,7 +16,12 @@ import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TelaMenuPrincipal() {
+fun TelaMenuPrincipal(
+    onNavigateToDisciplinas: () -> Unit,
+    onNavigateToGestaoMonitor: () -> Unit,
+    onNavigateToChat: () -> Unit,
+    onLogout: () -> Unit
+) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -48,19 +53,35 @@ fun TelaMenuPrincipal() {
                 modifier = Modifier.fillMaxWidth()
             ) {
                 item {
-                    BotaoMenu(titulo = "Buscar Disciplinas", icone = Icons.Filled.Search)
+                    BotaoMenu(titulo = "Buscar Disciplinas",
+                        icone = Icons.Filled.Search,
+                        onClick = onNavigateToDisciplinas
+                    )
                 }
                 item {
-                    BotaoMenu(titulo = "Área do Monitor", icone = Icons.Filled.AccountCircle)
+                    BotaoMenu(titulo = "Área do Monitor",
+                        icone = Icons.Filled.AccountCircle,
+                        onClick = onNavigateToGestaoMonitor
+                    )
                 }
                 item {
-                    BotaoMenu(titulo = "Chat de Dúvidas", icone = Icons.Filled.Email)
+                    BotaoMenu(
+                        titulo = "Chat de Dúvidas",
+                        icone = Icons.Filled.Email,
+                        onClick = onNavigateToChat
+                    )
                 }
                 item {
-                    BotaoMenu(titulo = "Configurações", icone = Icons.Filled.Settings)
+                    BotaoMenu(titulo = "Configurações",
+                        icone = Icons.Filled.Settings,
+                        onClick = {}
+                    )
                 }
                 item {
-                    BotaoMenu(titulo = "Sair", icone = Icons.Filled.ExitToApp)
+                    BotaoMenu(titulo = "Sair",
+                        icone = Icons.Filled.ExitToApp,
+                        onClick = onLogout
+                    )
                 }
             }
         }
@@ -69,12 +90,15 @@ fun TelaMenuPrincipal() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BotaoMenu(titulo: String, icone: ImageVector) {
+fun BotaoMenu(titulo: String,
+              icone: ImageVector,
+              onClick: () -> Unit
+) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .height(120.dp),
-        onClick = { },
+        onClick = onClick,
         elevation = CardDefaults.cardElevation(4.dp)
     ) {
         Column(
@@ -101,5 +125,9 @@ fun BotaoMenu(titulo: String, icone: ImageVector) {
 @Preview(showBackground = true)
 @Composable
 fun PreviewTelaMenuPrincipal() {
-    TelaMenuPrincipal()
+    TelaMenuPrincipal({},
+        {},
+        {},
+        {}
+    )
 }

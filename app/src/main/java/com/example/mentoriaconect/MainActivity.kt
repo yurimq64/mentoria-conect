@@ -11,7 +11,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import com.example.mentoriaconect.ui.theme.MentoriaConectTheme
+import androidx.navigation.compose.rememberNavController
+import com.example.mentoriaconect.ui.screens.TelaChat
+import com.example.mentoriaconect.ui.screens.TelaDisciplinas
+import com.example.mentoriaconect.ui.screens.TelaGestaoMonitor
+import com.example.mentoriaconect.ui.screens.TelaLogin
+import com.example.mentoriaconect.ui.screens.TelaMenuPrincipal
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,29 +27,48 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MentoriaConectTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                val navController = rememberNavController()
+
+                NavHost(
+                    navController = navController,
+                    startDestination = Login
+                ) {
+                    composable<Login> {
+                        TelaLogin(
+                            onLoginSuccess = {
+                            navController.navigate(MenuPrincipal)
+                        })
+                    }
+
+                    composable<MenuPrincipal> {
+                        TelaMenuPrincipal(
+                            onNavigateToDisciplinas = {
+                            navController.navigate(Disciplinas)
+                            },
+                            onNavigateToGestaoMonitor = {
+                                navController.navigate(GestaoMonitor)
+                            },
+                            onNavigateToChat = {
+                                navController.navigate(Chat)
+                            },
+                            onLogout = {
+                                navController.navigate(Login)
+                            })
+                    }
+
+                    composable<Disciplinas> {
+                        TelaDisciplinas()
+                    }
+
+                    composable<GestaoMonitor> {
+                        TelaGestaoMonitor()
+                    }
+
+                    composable<Chat> {
+                        TelaChat()
+                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    MentoriaConectTheme {
-        Greeting("Android")
     }
 }
