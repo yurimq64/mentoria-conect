@@ -57,15 +57,23 @@ class MainActivity : ComponentActivity() {
                     }
 
                     composable<Disciplinas> {
-                        TelaDisciplinas()
+                        TelaDisciplinas(
+                            onBackClick = {
+                                navController.popBackStack()
+                            })
                     }
 
                     composable<GestaoMonitor> {
-                        TelaGestaoMonitor()
+                        TelaGestaoMonitor(
+                            onBackClick = {
+                            navController.popBackStack()
+                        })
                     }
 
                     composable<Chat> {
-                        TelaChat()
+                        TelaChat(onBackClick = {
+                            navController.popBackStack()
+                        })
                     }
                 }
             }

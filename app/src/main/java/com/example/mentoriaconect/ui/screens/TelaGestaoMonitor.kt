@@ -3,6 +3,7 @@ package com.example.mentoriaconect.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -15,9 +16,19 @@ import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TelaGestaoMonitor() {
+fun TelaGestaoMonitor(onBackClick: () -> Unit) {
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Gestão - Monitor") }) },
+        topBar = {
+            TopAppBar(
+                title = { Text("Gestão - Monitor") },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Voltar"
+                        )
+                    }
+                }) },
         floatingActionButton = {
             FloatingActionButton(onClick = { }) {
                 Icon(Icons.Filled.Add, contentDescription = "Adicionar")
@@ -78,5 +89,5 @@ fun CardItemCRUD(titulo: String, subtitulo: String) {
 @Preview(showBackground = true)
 @Composable
 fun PreviewTelaGestaoMonitor() {
-    TelaGestaoMonitor()
+    TelaGestaoMonitor({})
 }
